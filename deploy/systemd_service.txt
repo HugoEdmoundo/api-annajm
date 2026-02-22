@@ -1,0 +1,28 @@
+# Save this as: /etc/systemd/system/school-api.service
+
+[Unit]
+Description=School API FastAPI Application
+After=network.target
+
+[Service]
+Type=notify
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/api-annajm
+Environment="PATH=/var/www/api-annajm/.venv/bin"
+ExecStart=/var/www/api-annajm/.venv/bin/gunicorn app.main:app -c deploy/gunicorn_config.py
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+TimeoutStopSec=5
+PrivateTmp=true
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
+
+# Commands:
+# sudo systemctl daemon-reload
+# sudo systemctl start school-api
+# sudo systemctl enable school-api
+# sudo systemctl status school-api
